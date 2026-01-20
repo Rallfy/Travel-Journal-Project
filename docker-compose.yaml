@@ -1,0 +1,15 @@
+services:
+  travel-journal-postgres:
+    image: postgres:16
+    container_name: travel_journal_postgres
+    environment:
+      POSTGRES_DB: travel_journal
+      POSTGRES_USER: tj_user
+      POSTGRES_PASSWORD: tj_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - travel_journal_pgdata:/var/lib/postgresql/data
+
+volumes:
+  travel_journal_pgdata:
